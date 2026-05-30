@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Nền */
+.background{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    animation:float 8s linear infinite;
+    opacity:.6;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-100px);
+    }
+}
+
+/* Hộp quà */
+
+.gift-box{
+    width:220px;
+    height:220px;
+    cursor:pointer;
+    transition:.5s;
+}
+
+.gift-box:hover{
+    transform:scale(1.05);
+}
+
+.box{
+    width:220px;
+    height:150px;
+    background:#ff4d6d;
+    border-radius:10px;
+    position:relative;
+}
+
+.ribbon-v{
+    position:absolute;
+    width:30px;
+    height:150px;
+    background:white;
+    left:95px;
+}
+
+.ribbon-h{
+    position:absolute;
+    width:220px;
+    height:30px;
+    background:white;
+    top:60px;
+}
+
+.lid{
+    width:240px;
+    height:50px;
+    background:#ff758f;
+    position:absolute;
+    left:-10px;
+    top:-50px;
+    border-radius:10px;
+    transition:1s;
+}
+
+.open .lid{
+    transform:rotate(-25deg) translate(-80px,-80px);
+}
+
+.message{
+    position:absolute;
+    width:100%;
+    text-align:center;
+    bottom:-60px;
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+}
+
+/* Ảnh */
+
+.photo{
+    position:absolute;
+    width:160px;
+    height:160px;
+    object-fit:cover;
+    border:8px solid white;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,.3);
+    opacity:0;
+}
+
+/* Phong thư */
+
+.envelope{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,0);
+    font-size:90px;
+    cursor:pointer;
+    opacity:0;
+    z-index:100;
+}
+
+@keyframes letterOut{
+
+    0%{
+        opacity:0;
+        transform:translate(-50%,0px) scale(0.2);
+    }
+
+    100%{
+        opacity:1;
+        transform:translate(-50%,-250px) scale(1);
+    }
+
+}
+
+@keyframes bounce{
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+/* Lá thư */
+
+.letter{
+    position:fixed;
+    width:90%;
+    max-width:1000px;
+    height:70%;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(0,0,0,.3);
+    display:none;
+    overflow:auto;
+    z-index:999;
+}
+
+.letter h1{
+    text-align:center;
+    margin-bottom:20px;
+    color:#ff4d6d;
+}
+
+.letter p{
+   line-height:1.8;
+    font-size:18px;
+    white-space: pre-line;
+}
+
+.close-btn{
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-size:25px;
+    cursor:pointer;
+}
+
+</style>
+</head>
+<body>
+<audio id="bgMusic" loop>
+    <source src="music/birthday.mp3" type="audio/mpeg">
+</audio>
+
+<div class="background" id="bg"></div>
+
+
+<div class="background" id="bg"></div>
+
+<div class="gift-box" id="gift">
+
+    <div class="box">
+        <div class="lid"></div>
+        <div class="ribbon-v"></div>
+        <div class="ribbon-h"></div>
+    </div>
+
+    <div class="message">
+        🎁 Nhấn vào hộp quà 🎁
+    </div>
+
+</div>
+<div class="envelope" id="envelope">
+    💌
+</div>
+
+<div class="letter" id="letter">
+
+<span class="close-btn" onclick="closeLetter()">✖</span>
+
+<h1>Happy Birthday ❤️</h1>
+
+<p>
+Chún Chùn, A nè
+Hơn 3 năm ròi. Giờ a vẫn được làm ny Tũn để chúc mừng sinh nhật Tún nè. 
+Tuổi mới a chúc bé Tún luôn cười, hạnh phúc, may mắn, mạnh khỏe. 
+Luôn tìm được những đường đi để dẫn đến thành công.
+Sang tuổi mới cũng yêu a nhiều hơn xí nhé chứ a yêu Tún nhiều lắm
+A yêu e bé Tún ạ
+
+
+                                           Người yêu Tún
+                                                Đức
+                                            ❤️❤️❤️❤️
+
+</p>
+
+</div>
+
+<script>
+
+const gift = document.getElementById("gift");
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+
+const images = [
+"images/1.jpg",
+"images/2.jpg",
+"images/3.jpg",
+"images/4.jpg",
+"images/5.jpg",
+"images/6.jpg",
+"images/7.jpg",
+"images/8.jpg",
+"images/9.jpg",
+"images/10.jpg",
+"images/11.jpg",
+"images/12.jpg",
+"images/13.jpg",
+"images/14.jpg",
+"images/15.jpg",
+"images/16.jpg",
+"images/17.jpg",
+"images/18.jpg",
+"images/19.jpg",
+"images/20.jpg",
+"images/21.jpg",
+"images/22.jpg",
+"images/23.jpg",
+"images/24.jpg",
+"images/25.jpg",
+"images/26.jpg",
+"images/27.jpg",
+"images/28.jpg",
+"images/29.jpg",
+"images/30.jpg",
+"images/31.jpg",
+"images/32.jpg",
+"images/33.jpg",
+"images/34.jpg",
+"images/35.jpg",
+"images/36.jpg",
+"images/37.jpg",
+"images/38.jpg",
+"images/39.jpg",
+"images/40.jpg",
+"images/41.jpg",
+"images/42.jpg",
+"images/43.jpg",
+"images/44.jpg",
+"images/45.jpg",
+"images/46.jpg",
+"images/47.jpg",
+"images/48.jpg",
+"images/49.jpg",
+"images/50.jpg",
+"images/51.jpg",
+"images/52.jpg",
+"images/53.jpg",
+"images/54.jpg",
+"images/55.jpg",
+"images/56.jpg",
+"images/57.jpg",
+"images/58.jpg",
+"images/59.jpg",
+"images/60.jpg",
+"images/61.jpg",
+"images/62.jpg",
+"images/63.jpg"
+];
+
+for(let i=0;i<40;i++){
+
+    let heart=document.createElement("div");
+
+    heart.className="heart";
+    heart.innerHTML="❤";
+
+    heart.style.left=Math.random()*100+"%";
+    heart.style.fontSize=(20+Math.random()*30)+"px";
+    heart.style.animationDuration=(5+Math.random()*6)+"s";
+
+    document.getElementById("bg").appendChild(heart);
+}
+
+gift.addEventListener("click",()=>{
+
+    document.getElementById("bgMusic").play();
+
+    gift.classList.add("open");
+
+    setTimeout(showPhotos,1000);
+
+
+});
+
+function showPhotos(){
+
+    images.forEach((src,index)=>{
+
+        const img=document.createElement("img");
+
+        img.src=src;
+        img.className="photo";
+
+        document.body.appendChild(img);
+
+        let x=Math.random()*(window.innerWidth-200);
+        let y=Math.random()*(window.innerHeight-200);
+
+        img.style.left="50%";
+        img.style.top="50%";
+
+        setTimeout(()=>{
+
+            img.style.transition="1.5s";
+
+            img.style.opacity="1";
+
+            img.style.left=x+"px";
+            img.style.top=y+"px";
+
+            img.style.transform=
+            `rotate(${Math.random()*40-20}deg)`;
+
+        },index*1000);
+
+    });
+
+    setTimeout(()=>{
+
+        envelope.style.animation =
+        "letterOut 2s ease forwards";
+
+    }, images.length * 80 + 2000);
+
+}
+
+envelope.addEventListener("click",()=>{
+
+    letter.style.display="block";
+
+});
+
+function closeLetter(){
+
+    letter.style.display="none";
+
+}
+
+</script>
+
+</body>
+</html>
